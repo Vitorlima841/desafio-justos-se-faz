@@ -1,26 +1,13 @@
-import { INestApplication } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
-import { Test, TestingModule } from '@nestjs/testing';
+import type { INestApplication } from '@nestjs/common';
 import requisitar from 'supertest';
-import { App } from 'supertest/types.js';
-import { configurarAplicacao } from '../src/app.configuracao.js';
-import { AppModule } from '../src/app.module.js';
-import type { VariaveisAmbiente } from '../src/config/variaveis-ambiente.js';
+import type { App } from 'supertest/types.js';
+import { criarAplicacaoTeste } from './apoio/aplicacao-teste.js';
 
 describe('Saúde (e2e)', () => {
   let app: INestApplication<App>;
 
   beforeAll(async () => {
-    const modulo: TestingModule = await Test.createTestingModule({
-      imports: [AppModule],
-    }).compile();
-
-    app = modulo.createNestApplication();
-    configurarAplicacao(
-      app,
-      app.get<ConfigService<VariaveisAmbiente, true>>(ConfigService),
-    );
-    await app.init();
+    app = await criarAplicacaoTeste();
   });
 
   afterAll(async () => {

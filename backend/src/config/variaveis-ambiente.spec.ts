@@ -1,47 +1,93 @@
 import { Ambiente, validarVariaveisAmbiente } from './variaveis-ambiente.js';
 
 const DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/juntos';
+const JWT_SECRET = 'segredo-ficticio-com-mais-de-32-caracteres';
+const OBRIGATORIAS = { DATABASE_URL, JWT_SECRET };
 
 describe('validarVariaveisAmbiente', () => {
-  it('aplica os valores padrão quando só a DATABASE_URL é informada', () => {
-    const variaveis = validarVariaveisAmbiente({ DATABASE_URL });
+  it('aplica os valores padrão quando só as obrigatórias são informadas', () => {
+    const variaveis = validarVariaveisAmbiente(OBRIGATORIAS);
 
     expect(variaveis.NODE_ENV).toBe(Ambiente.Desenvolvimento);
     expect(variaveis.PORT).toBe(3000);
+    expect(variaveis.JWT_EXPIRES_IN_SECONDS).toBe(3600);
     expect(variaveis.CORS_ORIGIN).toBe('http://localhost:5173');
     expect(variaveis.JUNTOSEFAZ_TIMEOUT_MS).toBe(10000);
   });
 
   it('converte números que chegam como texto do process.env', () => {
     const variaveis = validarVariaveisAmbiente({
-      DATABASE_URL,
+      ...OBRIGATORIAS,
       PORT: '8080',
+      JWT_EXPIRES_IN_SECONDS: '900',
       JUNTOSEFAZ_TIMEOUT_MS: '5000',
     });
 
     expect(variaveis.PORT).toBe(8080);
+    expect(variaveis.JWT_EXPIRES_IN_SECONDS).toBe(900);
     expect(variaveis.JUNTOSEFAZ_TIMEOUT_MS).toBe(5000);
   });
 
   it('recusa a inicialização sem DATABASE_URL', () => {
-    expect(() => validarVariaveisAmbiente({})).toThrow(/DATABASE_URL/);
+    expect(() => validarVariaveisAmbiente({ JWT_SECRET })).toThrow(
+      /DATABASE_URL/,
+    );
   });
 
   it('recusa DATABASE_URL que não é do PostgreSQL', () => {
     expect(() =>
-      validarVariaveisAmbiente({ DATABASE_URL: 'mysql://localhost/db' }),
+      validarVariaveisAmbiente({
+        ...OBRIGATORIAS,
+        DATABASE_URL: 'mysql://localhost/db',
+      }),
     ).toThrow(/DATABASE_URL/);
   });
 
+  it.each([
+    ['ausente', undefined],
+    ['vazio', ''],
+    ['com 31 caracteres', 'a'.repeat(31)],
+  ])('recusa JWT_SECRET %s', (_caso, segredo) => {
+    expect(() =>
+      validarVariaveisAmbiente({ DATABASE_URL, JWT_SECRET: segredo }),
+    ).toThrow(/JWT_SECRET deve ter pelo menos 32 caracteres/);
+  });
+
+  it('não mostra o JWT_SECRET recusado na mensagem de erro', () => {
+    const segredo = 'segredo-curto';
+    let mensagem = '';
+
+    try {
+      validarVariaveisAmbiente({ DATABASE_URL, JWT_SECRET: segredo });
+    } catch (erro) {
+      mensagem = String(erro);
+    }
+
+    expect(mensagem).toContain('JWT_SECRET');
+    expect(mensagem).not.toContain(segredo);
+  });
+
+  it.each(['0', '-1', '1.5', '1h'])(
+    'recusa JWT_EXPIRES_IN_SECONDS igual a "%s"',
+    (validade) => {
+      expect(() =>
+        validarVariaveisAmbiente({
+          ...OBRIGATORIAS,
+          JWT_EXPIRES_IN_SECONDS: validade,
+        }),
+      ).toThrow(/JWT_EXPIRES_IN_SECONDS/);
+    },
+  );
+
   it('recusa porta fora do intervalo válido', () => {
     expect(() =>
-      validarVariaveisAmbiente({ DATABASE_URL, PORT: '70000' }),
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, PORT: '70000' }),
     ).toThrow(/PORT/);
   });
 
   it('recusa NODE_ENV desconhecido', () => {
     expect(() =>
-      validarVariaveisAmbiente({ DATABASE_URL, NODE_ENV: 'staging' }),
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, NODE_ENV: 'staging' }),
     ).toThrow(/NODE_ENV/);
   });
 });

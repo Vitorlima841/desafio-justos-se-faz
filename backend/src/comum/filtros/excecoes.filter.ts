@@ -7,7 +7,8 @@ import {
   Logger,
 } from '@nestjs/common';
 import { HttpAdapterHost } from '@nestjs/core';
-import { EntityNotFoundError, QueryFailedError } from 'typeorm';
+import { EntityNotFoundError } from 'typeorm';
+import { ehViolacaoUnicidade } from '../erros/violacao-unicidade.js';
 
 export interface RespostaErro {
   codigo: number;
@@ -20,7 +21,6 @@ export interface RespostaErro {
 type ErroTratado = Pick<RespostaErro, 'codigo' | 'erro' | 'mensagem'>;
 
 const MENSAGEM_ERRO_INTERNO = 'Erro interno. Tente novamente mais tarde.';
-const VIOLACAO_UNICIDADE_POSTGRES = '23505';
 
 const DESCRICOES_STATUS: Record<number, string> = {
   [HttpStatus.BAD_REQUEST]: 'Requisição inválida',
@@ -94,14 +94,6 @@ function extrairMensagem(excecao: HttpException): string | string[] {
 
   const { message: mensagem } = resposta as { message?: string | string[] };
   return mensagem ?? excecao.message;
-}
-
-function ehViolacaoUnicidade(excecao: unknown): boolean {
-  if (!(excecao instanceof QueryFailedError)) {
-    return false;
-  }
-  const { code: codigo } = excecao.driverError as { code?: string };
-  return codigo === VIOLACAO_UNICIDADE_POSTGRES;
 }
 
 function criarErro(codigo: number, mensagem: string | string[]): ErroTratado {

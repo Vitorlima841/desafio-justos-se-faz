@@ -2,8 +2,11 @@ import { Module, ValidationPipe } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import { AutenticacaoGuard } from './autenticacao/autenticacao.guard.js';
+import { AutenticacaoModule } from './autenticacao/autenticacao.module.js';
 import { BancoModule } from './banco/banco.module.js';
 import { ExcecoesFilter } from './comum/filtros/excecoes.filter.js';
+import { criarErroValidacao } from './comum/validacao/erro-validacao.js';
 import { validarVariaveisAmbiente } from './config/variaveis-ambiente.js';
 import { SaudeModule } from './saude/saude.module.js';
 
@@ -19,6 +22,7 @@ import { SaudeModule } from './saude/saude.module.js';
       errorMessage: 'Muitas requisições. Tente novamente em instantes.',
     }),
     BancoModule,
+    AutenticacaoModule,
     SaudeModule,
   ],
   providers: [
@@ -29,10 +33,13 @@ import { SaudeModule } from './saude/saude.module.js';
           whitelist: true,
           forbidNonWhitelisted: true,
           transform: true,
+          exceptionFactory: criarErroValidacao,
         }),
     },
     { provide: APP_FILTER, useClass: ExcecoesFilter },
-    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    ThrottlerGuard,
+    { provide: APP_GUARD, useExisting: ThrottlerGuard },
+    { provide: APP_GUARD, useExisting: AutenticacaoGuard },
   ],
 })
 export class AppModule {}

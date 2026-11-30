@@ -8,8 +8,10 @@ import {
 import { SkipThrottle } from '@nestjs/throttler';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
+import { Publica } from '../autenticacao/decorators/publica.decorator.js';
 
 @ApiTags('saúde')
+@Publica()
 @SkipThrottle()
 @Controller('saude')
 export class SaudeController {

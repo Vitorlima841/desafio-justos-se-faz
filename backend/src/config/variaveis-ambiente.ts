@@ -34,6 +34,16 @@ export class VariaveisAmbiente {
   })
   DATABASE_URL: string;
 
+  @MinLength(32, {
+    message: 'JWT_SECRET deve ter pelo menos 32 caracteres',
+  })
+  JWT_SECRET: string;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  JWT_EXPIRES_IN_SECONDS: number = 3600;
+
   @IsString()
   @MinLength(1)
   CORS_ORIGIN: string = 'http://localhost:5173';

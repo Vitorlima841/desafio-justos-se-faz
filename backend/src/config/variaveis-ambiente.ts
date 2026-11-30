@@ -1,0 +1,78 @@
+import 'reflect-metadata';
+import { plainToInstance, Type } from 'class-transformer';
+import {
+  IsEnum,
+  IsInt,
+  IsOptional,
+  IsString,
+  IsUrl,
+  Matches,
+  Max,
+  Min,
+  MinLength,
+  validateSync,
+} from 'class-validator';
+
+export enum Ambiente {
+  Desenvolvimento = 'development',
+  Producao = 'production',
+  Teste = 'test',
+}
+
+export class VariaveisAmbiente {
+  @IsEnum(Ambiente)
+  NODE_ENV: Ambiente = Ambiente.Desenvolvimento;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(65535)
+  PORT: number = 3000;
+
+  @Matches(/^postgres(ql)?:\/\/.+/, {
+    message: 'DATABASE_URL deve ser uma URL de conexão postgresql://',
+  })
+  DATABASE_URL: string;
+
+  @IsString()
+  @MinLength(1)
+  CORS_ORIGIN: string = 'http://localhost:5173';
+
+  @IsUrl({
+    require_protocol: true,
+    protocols: ['http', 'https'],
+    require_tld: false,
+  })
+  JUNTOSEFAZ_BASE_URL: string = 'https://www.juntosefaz.com.br/gateway/api/v1';
+
+  @IsOptional()
+  @IsString()
+  JUNTOSEFAZ_TOKEN?: string;
+
+  @Type(() => Number)
+  @IsInt()
+  @Min(1000)
+  @Max(60000)
+  JUNTOSEFAZ_TIMEOUT_MS: number = 10000;
+}
+
+export function validarVariaveisAmbiente(
+  valores: Record<string, unknown>,
+): VariaveisAmbiente {
+  const variaveis = plainToInstance(VariaveisAmbiente, valores, {
+    exposeDefaultValues: true,
+  });
+  const erros = validateSync(variaveis, { skipMissingProperties: false });
+
+  if (erros.length > 0) {
+    const detalhes = erros
+      .map(
+        (erro) =>
+          `${erro.property}: ${Object.values(erro.constraints ?? {}).join(', ')}`,
+      )
+      .join('\n  - ');
+    throw new Error(`Variáveis de ambiente inválidas:\n  - ${detalhes}`);
+  }
+
+  return variaveis;
+}

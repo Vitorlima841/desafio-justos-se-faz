@@ -5,6 +5,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { AutenticacaoGuard } from './autenticacao/autenticacao.guard.js';
 import { AutenticacaoModule } from './autenticacao/autenticacao.module.js';
 import { BancoModule } from './banco/banco.module.js';
+import { CampanhasModule } from './campanhas/campanhas.module.js';
 import { ExcecoesFilter } from './comum/filtros/excecoes.filter.js';
 import { criarErroValidacao } from './comum/validacao/erro-validacao.js';
 import { validarVariaveisAmbiente } from './config/variaveis-ambiente.js';
@@ -23,6 +24,7 @@ import { SaudeModule } from './saude/saude.module.js';
     }),
     BancoModule,
     AutenticacaoModule,
+    CampanhasModule,
     SaudeModule,
   ],
   providers: [

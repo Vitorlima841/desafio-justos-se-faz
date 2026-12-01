@@ -14,6 +14,7 @@ describe('validarVariaveisAmbiente', () => {
     expect(variaveis.JWT_EXPIRES_IN_SECONDS).toBe(3600);
     expect(variaveis.CORS_ORIGIN).toBe('http://localhost:5173');
     expect(variaveis.JUNTOSEFAZ_TIMEOUT_MS).toBe(10000);
+    expect(variaveis.PAYMENT_SIMULATION_ENABLED).toBe(false);
   });
 
   it('converte números que chegam como texto do process.env', () => {
@@ -28,6 +29,33 @@ describe('validarVariaveisAmbiente', () => {
     expect(variaveis.JWT_EXPIRES_IN_SECONDS).toBe(900);
     expect(variaveis.JUNTOSEFAZ_TIMEOUT_MS).toBe(5000);
   });
+
+  it.each([
+    ['true', true],
+    ['false', false],
+  ])(
+    'converte PAYMENT_SIMULATION_ENABLED="%s" em booleano',
+    (texto, esperado) => {
+      const variaveis = validarVariaveisAmbiente({
+        ...OBRIGATORIAS,
+        PAYMENT_SIMULATION_ENABLED: texto,
+      });
+
+      expect(variaveis.PAYMENT_SIMULATION_ENABLED).toBe(esperado);
+    },
+  );
+
+  it.each(['', '0', '1', 'TRUE', 'sim', ' true'])(
+    'recusa PAYMENT_SIMULATION_ENABLED igual a "%s"',
+    (texto) => {
+      expect(() =>
+        validarVariaveisAmbiente({
+          ...OBRIGATORIAS,
+          PAYMENT_SIMULATION_ENABLED: texto,
+        }),
+      ).toThrow(/PAYMENT_SIMULATION_ENABLED deve ser true ou false/);
+    },
+  );
 
   it('recusa a inicialização sem DATABASE_URL', () => {
     expect(() =>

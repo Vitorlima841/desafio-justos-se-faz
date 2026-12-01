@@ -1,6 +1,12 @@
 import 'reflect-metadata';
-import { plainToInstance, Type } from 'class-transformer';
 import {
+  plainToInstance,
+  Transform,
+  type TransformFnParams,
+  Type,
+} from 'class-transformer';
+import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsString,
@@ -65,6 +71,12 @@ export class VariaveisAmbiente {
   @Min(1000)
   @Max(60000)
   JUNTOSEFAZ_TIMEOUT_MS: number = 10000;
+
+  @Transform(converterBooleano)
+  @IsBoolean({
+    message: 'PAYMENT_SIMULATION_ENABLED deve ser true ou false',
+  })
+  PAYMENT_SIMULATION_ENABLED: boolean = false;
 }
 
 export function validarVariaveisAmbiente(
@@ -86,4 +98,12 @@ export function validarVariaveisAmbiente(
   }
 
   return variaveis;
+}
+
+function converterBooleano({ value: valor }: TransformFnParams): unknown {
+  if (valor === 'true') {
+    return true;
+  }
+
+  return valor === 'false' ? false : valor;
 }

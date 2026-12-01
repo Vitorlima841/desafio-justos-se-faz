@@ -6,6 +6,8 @@ import type { App } from 'supertest/types.js';
 import { configurarAplicacao } from '../../src/app.configuracao.js';
 import { AppModule } from '../../src/app.module.js';
 import type { VariaveisAmbiente } from '../../src/config/variaveis-ambiente.js';
+import { GatewayPagamento } from '../../src/gateway/gateway-pagamento.js';
+import { GatewayFalso } from './gateway-falso.js';
 
 interface OpcoesAplicacaoTeste {
   limitarRequisicoes?: boolean;
@@ -14,7 +16,9 @@ interface OpcoesAplicacaoTeste {
 export async function criarAplicacaoTeste({
   limitarRequisicoes = false,
 }: OpcoesAplicacaoTeste = {}): Promise<INestApplication<App>> {
-  const construtor = Test.createTestingModule({ imports: [AppModule] });
+  const construtor = Test.createTestingModule({ imports: [AppModule] })
+    .overrideProvider(GatewayPagamento)
+    .useValue(new GatewayFalso());
 
   if (!limitarRequisicoes) {
     construtor

@@ -49,6 +49,12 @@ export class VariaveisAmbiente {
   @Min(1)
   JWT_EXPIRES_IN_SECONDS: number = 3600;
 
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(10)
+  TRUST_PROXY_HOPS: number = 0;
+
   @IsString()
   @MinLength(1)
   CORS_ORIGIN: string = 'http://localhost:5173';

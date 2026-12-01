@@ -11,6 +11,10 @@ export function configurarAplicacao(
   app: INestApplication,
   config: ConfigService<VariaveisAmbiente, true>,
 ): void {
+  app
+    .getHttpAdapter()
+    .getInstance()
+    .set('trust proxy', config.get('TRUST_PROXY_HOPS', { infer: true }));
   app.setGlobalPrefix(PREFIXO_API);
   app.use(helmet());
   app.enableCors({

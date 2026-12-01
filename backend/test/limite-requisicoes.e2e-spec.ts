@@ -61,4 +61,17 @@ describe('Limite de requisições (e2e)', () => {
     const resposta = await buscarPerfil().expect(429);
     expect(resposta.body).toMatchObject(ERRO_LIMITE);
   });
+
+  it('ignora o X-Forwarded-For quando não há proxy confiável', async () => {
+    const buscarPerfil = (ip: string) =>
+      requisitar(app.getHttpServer())
+        .get(`${ROTA}/perfil`)
+        .set('X-Forwarded-For', ip);
+
+    for (let requisicao = 1; requisicao <= 100; requisicao++) {
+      await buscarPerfil(`10.0.0.${requisicao}`).expect(401);
+    }
+
+    await buscarPerfil('10.9.9.9').expect(429);
+  });
 });

@@ -157,6 +157,23 @@ describe('validarVariaveisAmbiente', () => {
     ).toThrow(/PORT/);
   });
 
+  it('usa 0 como padrão de TRUST_PROXY_HOPS e converte o valor informado', () => {
+    expect(validarVariaveisAmbiente(OBRIGATORIAS).TRUST_PROXY_HOPS).toBe(0);
+    expect(
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, TRUST_PROXY_HOPS: '1' })
+        .TRUST_PROXY_HOPS,
+    ).toBe(1);
+  });
+
+  it.each(['-1', '11', 'abc', '1.5'])(
+    'recusa TRUST_PROXY_HOPS inválido (%s)',
+    (valor) => {
+      expect(() =>
+        validarVariaveisAmbiente({ ...OBRIGATORIAS, TRUST_PROXY_HOPS: valor }),
+      ).toThrow(/TRUST_PROXY_HOPS/);
+    },
+  );
+
   it('recusa NODE_ENV desconhecido', () => {
     expect(() =>
       validarVariaveisAmbiente({ ...OBRIGATORIAS, NODE_ENV: 'staging' }),

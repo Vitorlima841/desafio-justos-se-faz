@@ -26,7 +26,8 @@
     "migration:run": "npm run typeorm -- migration:run -d src/banco/conexao.ts",
     "migration:revert": "npm run typeorm -- migration:revert -d src/banco/conexao.ts",
     "seed": "tsx src/banco/seed.ts",
-    "db:setup": "npm run migration:run && npm run seed"
+    "db:setup": "npm run migration:run && npm run seed",
+    "gateway:testar": "tsx src/gateway/testar-gateway.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

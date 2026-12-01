@@ -3,7 +3,6 @@ import { plainToInstance, Type } from 'class-transformer';
 import {
   IsEnum,
   IsInt,
-  IsOptional,
   IsString,
   IsUrl,
   Matches,
@@ -55,9 +54,11 @@ export class VariaveisAmbiente {
   })
   JUNTOSEFAZ_BASE_URL: string = 'https://www.juntosefaz.com.br/gateway/api/v1';
 
-  @IsOptional()
-  @IsString()
-  JUNTOSEFAZ_TOKEN?: string;
+  @Matches(/^\S+$/, {
+    message:
+      'JUNTOSEFAZ_TOKEN é obrigatório e não pode ter espaços nem quebras de linha. Gere o token em https://www.juntosefaz.com.br/gateway/conta e preencha o .env',
+  })
+  JUNTOSEFAZ_TOKEN: string;
 
   @Type(() => Number)
   @IsInt()

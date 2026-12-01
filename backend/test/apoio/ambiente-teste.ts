@@ -20,6 +20,7 @@ export const VARIAVEIS_TESTE = {
   DATABASE_URL: URL_BANCO_TESTE,
   JWT_SECRET: 'segredo-ficticio-usado-somente-nos-testes',
   JWT_EXPIRES_IN_SECONDS: '600',
+  JUNTOSEFAZ_BASE_URL: 'http://gateway.invalid',
   JUNTOSEFAZ_TOKEN: 'token-ficticio',
 };
 

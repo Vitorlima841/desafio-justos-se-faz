@@ -9,6 +9,7 @@ import { CampanhasModule } from './campanhas/campanhas.module.js';
 import { ExcecoesFilter } from './comum/filtros/excecoes.filter.js';
 import { criarErroValidacao } from './comum/validacao/erro-validacao.js';
 import { validarVariaveisAmbiente } from './config/variaveis-ambiente.js';
+import { GatewayModule } from './gateway/gateway.module.js';
 import { SaudeModule } from './saude/saude.module.js';
 
 @Module({
@@ -25,6 +26,7 @@ import { SaudeModule } from './saude/saude.module.js';
     BancoModule,
     AutenticacaoModule,
     CampanhasModule,
+    GatewayModule,
     SaudeModule,
   ],
   providers: [

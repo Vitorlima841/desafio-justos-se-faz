@@ -2,7 +2,8 @@ import { Ambiente, validarVariaveisAmbiente } from './variaveis-ambiente.js';
 
 const DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/juntos';
 const JWT_SECRET = 'segredo-ficticio-com-mais-de-32-caracteres';
-const OBRIGATORIAS = { DATABASE_URL, JWT_SECRET };
+const JUNTOSEFAZ_TOKEN = 'token-ficticio';
+const OBRIGATORIAS = { DATABASE_URL, JWT_SECRET, JUNTOSEFAZ_TOKEN };
 
 describe('validarVariaveisAmbiente', () => {
   it('aplica os valores padrão quando só as obrigatórias são informadas', () => {
@@ -29,9 +30,9 @@ describe('validarVariaveisAmbiente', () => {
   });
 
   it('recusa a inicialização sem DATABASE_URL', () => {
-    expect(() => validarVariaveisAmbiente({ JWT_SECRET })).toThrow(
-      /DATABASE_URL/,
-    );
+    expect(() =>
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, DATABASE_URL: undefined }),
+    ).toThrow(/DATABASE_URL/);
   });
 
   it('recusa DATABASE_URL que não é do PostgreSQL', () => {
@@ -49,7 +50,7 @@ describe('validarVariaveisAmbiente', () => {
     ['com 31 caracteres', 'a'.repeat(31)],
   ])('recusa JWT_SECRET %s', (_caso, segredo) => {
     expect(() =>
-      validarVariaveisAmbiente({ DATABASE_URL, JWT_SECRET: segredo }),
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, JWT_SECRET: segredo }),
     ).toThrow(/JWT_SECRET deve ter pelo menos 32 caracteres/);
   });
 
@@ -58,13 +59,39 @@ describe('validarVariaveisAmbiente', () => {
     let mensagem = '';
 
     try {
-      validarVariaveisAmbiente({ DATABASE_URL, JWT_SECRET: segredo });
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, JWT_SECRET: segredo });
     } catch (erro) {
       mensagem = String(erro);
     }
 
     expect(mensagem).toContain('JWT_SECRET');
     expect(mensagem).not.toContain(segredo);
+  });
+
+  it.each([
+    ['ausente', undefined],
+    ['vazio', ''],
+    ['só com espaços', '   '],
+    ['com espaço no meio', 'token ficticio'],
+    ['com quebra de linha', 'token-ficticio\n'],
+  ])('recusa JUNTOSEFAZ_TOKEN %s', (_caso, token) => {
+    expect(() =>
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, JUNTOSEFAZ_TOKEN: token }),
+    ).toThrow(/JUNTOSEFAZ_TOKEN é obrigatório .* preencha o \.env/);
+  });
+
+  it('não mostra o JUNTOSEFAZ_TOKEN recusado na mensagem de erro', () => {
+    const token = 'token-secreto\ncom-quebra';
+    let mensagem = '';
+
+    try {
+      validarVariaveisAmbiente({ ...OBRIGATORIAS, JUNTOSEFAZ_TOKEN: token });
+    } catch (erro) {
+      mensagem = String(erro);
+    }
+
+    expect(mensagem).toContain('JUNTOSEFAZ_TOKEN');
+    expect(mensagem).not.toContain('token-secreto');
   });
 
   it.each(['0', '-1', '1.5', '1h'])(

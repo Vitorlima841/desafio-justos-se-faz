@@ -1,24 +1,3 @@
-<script setup lang="ts">
-import { usarAvisos } from '@/estados/avisos';
-
-const REGIOES = [
-  {
-    tipo: 'sucesso',
-    papel: 'status',
-    titulo: 'Sucesso:',
-    classe: 'border-sucesso bg-sucesso-suave text-sucesso',
-  },
-  {
-    tipo: 'erro',
-    papel: 'alert',
-    titulo: 'Erro:',
-    classe: 'border-erro bg-erro-suave text-erro',
-  },
-] as const;
-
-const avisos = usarAvisos();
-</script>
-
 <template>
   <div
     class="pointer-events-none fixed inset-x-0 bottom-0 z-10 flex justify-center p-medio"
@@ -46,3 +25,24 @@ const avisos = usarAvisos();
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { usarAvisos } from '@/estados/avisos';
+
+const REGIOES = [
+  {
+    tipo: 'sucesso',
+    papel: 'status',
+    titulo: 'Sucesso:',
+    classe: 'border-sucesso bg-sucesso-suave text-sucesso',
+  },
+  {
+    tipo: 'erro',
+    papel: 'alert',
+    titulo: 'Erro:',
+    classe: 'border-erro bg-erro-suave text-erro',
+  },
+] as const;
+
+const avisos = usarAvisos();
+</script>

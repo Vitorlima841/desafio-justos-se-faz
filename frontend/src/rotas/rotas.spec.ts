@@ -181,7 +181,10 @@ describe('outras páginas', () => {
     const { site } = await abrirSite('/');
 
     expect(site.get('h1').text()).toBe('Cada doação é um elo');
-    expect(site.find('main [role="status"]').exists()).toBe(false);
+    expect(site.get('main [role="status"]').text()).toBe(
+      'Carregando campanhas…',
+    );
+    expect(site.text()).not.toContain('Confirmando sua sessão');
   });
 
   it.each([

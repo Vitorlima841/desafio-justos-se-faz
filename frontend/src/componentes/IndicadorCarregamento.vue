@@ -1,9 +1,3 @@
-<script setup lang="ts">
-import IconeCarregamento from './IconeCarregamento.vue';
-
-defineProps<{ texto: string }>();
-</script>
-
 <template>
   <p
     role="status"
@@ -13,3 +7,9 @@ defineProps<{ texto: string }>();
     {{ texto }}
   </p>
 </template>
+
+<script setup lang="ts">
+import IconeCarregamento from './IconeCarregamento.vue';
+
+defineProps<{ texto: string }>();
+</script>

@@ -1,4 +1,9 @@
-import { validarCadastro, validarLogin } from './validacoes';
+import {
+  contarCaracteres,
+  validarCadastro,
+  validarDoacao,
+  validarLogin,
+} from './validacoes';
 
 const DADOS = {
   nome: 'Maria Silva',
@@ -93,5 +98,45 @@ describe('validarLogin', () => {
       email: ERRO_EMAIL,
       senha: 'Informe a senha.',
     });
+  });
+});
+
+describe('validarDoacao', () => {
+  it('aceita valor e mensagem válidos', () => {
+    expect(validarDoacao({ valor: '39,90', mensagem: 'Parabéns!' })).toEqual({
+      valor: undefined,
+      mensagem: undefined,
+    });
+  });
+
+  it('aceita mensagem vazia, com 280 caracteres e com quebras de linha', () => {
+    expect(
+      validarDoacao({ valor: '10', mensagem: '' }).mensagem,
+    ).toBeUndefined();
+    expect(
+      validarDoacao({ valor: '10', mensagem: '😀'.repeat(280) }).mensagem,
+    ).toBeUndefined();
+    expect(
+      validarDoacao({ valor: '10', mensagem: 'a\r\nb\tc' }).mensagem,
+    ).toBeUndefined();
+  });
+
+  it('recusa mensagem com 281 caracteres e com caracteres de controle', () => {
+    expect(
+      validarDoacao({ valor: '10', mensagem: '😀'.repeat(281) }).mensagem,
+    ).toBe('A mensagem deve ter até 280 caracteres.');
+    expect(validarDoacao({ valor: '10', mensagem: 'a\u0000b' }).mensagem).toBe(
+      'A mensagem tem caracteres que não são aceitos.',
+    );
+  });
+
+  it('não conta os espaços das pontas', () => {
+    expect(contarCaracteres('  ola  ')).toBe(3);
+  });
+
+  it('mostra o erro do valor', () => {
+    expect(validarDoacao({ valor: '39.90', mensagem: '' }).valor).toContain(
+      'Use o formato',
+    );
   });
 });

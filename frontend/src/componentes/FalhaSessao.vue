@@ -1,10 +1,3 @@
-<script setup lang="ts">
-import BotaoAcao from './BotaoAcao.vue';
-
-defineProps<{ mensagem: string; verificando: boolean }>();
-defineEmits<{ tentar: []; sair: [] }>();
-</script>
-
 <template>
   <section
     class="flex flex-col gap-medio rounded-cartao border border-erro bg-superficie p-grande"
@@ -36,3 +29,10 @@ defineEmits<{ tentar: []; sair: [] }>();
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import BotaoAcao from './BotaoAcao.vue';
+
+defineProps<{ mensagem: string; verificando: boolean }>();
+defineEmits<{ tentar: []; sair: [] }>();
+</script>

@@ -1,7 +1,3 @@
-<script setup lang="ts">
-defineProps<{ mensagem?: string }>();
-</script>
-
 <template>
   <div role="alert" class="empty:sr-only">
     <p
@@ -14,3 +10,7 @@ defineProps<{ mensagem?: string }>();
     </p>
   </div>
 </template>
+
+<script setup lang="ts">
+defineProps<{ mensagem?: string }>();
+</script>

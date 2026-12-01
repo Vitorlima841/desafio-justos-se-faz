@@ -12,6 +12,7 @@ export default defineConfigWithVueTs(
     files: ['**/*.vue'],
     rules: {
       'vue/no-v-html': 'error',
+      'vue/block-order': ['error', { order: ['template', 'script', 'style'] }],
     },
   },
 );

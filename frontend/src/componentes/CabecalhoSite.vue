@@ -1,25 +1,3 @@
-<script setup lang="ts">
-import { computed } from 'vue';
-import { useRoute } from 'vue-router';
-import { usarSessao } from '@/estados/sessao';
-import LogoElo from './LogoElo.vue';
-
-defineEmits<{ sair: [] }>();
-
-const CLASSE_ITEM =
-  'inline-flex min-h-toque items-center rounded-campo px-pequeno font-bold text-primaria hover:bg-primaria-suave hover:text-primaria-forte aria-[current=page]:bg-primaria-suave aria-[current=page]:text-primaria-forte';
-
-const sessao = usarSessao();
-const rota = useRoute();
-
-const ehVisitante = computed(
-  () => !sessao.usuario && !sessao.verificando && !sessao.erroVerificacao,
-);
-const consultaAcesso = computed(() =>
-  rota.meta.somenteVisitante ? rota.query : {},
-);
-</script>
-
 <template>
   <header class="border-b border-borda-suave bg-superficie">
     <div
@@ -78,3 +56,25 @@ const consultaAcesso = computed(() =>
     </div>
   </header>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
+import { usarSessao } from '@/estados/sessao';
+import LogoElo from './LogoElo.vue';
+
+defineEmits<{ sair: [] }>();
+
+const CLASSE_ITEM =
+  'inline-flex min-h-toque items-center rounded-campo px-pequeno font-bold text-primaria hover:bg-primaria-suave hover:text-primaria-forte aria-[current=page]:bg-primaria-suave aria-[current=page]:text-primaria-forte';
+
+const sessao = usarSessao();
+const rota = useRoute();
+
+const ehVisitante = computed(
+  () => !sessao.usuario && !sessao.verificando && !sessao.erroVerificacao,
+);
+const consultaAcesso = computed(() =>
+  rota.meta.somenteVisitante ? rota.query : {},
+);
+</script>

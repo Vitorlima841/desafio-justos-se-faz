@@ -1,12 +1,3 @@
-<script setup lang="ts">
-import IconeCarregamento from './IconeCarregamento.vue';
-
-const { carregando = false, textoCarregando = 'Carregando…' } = defineProps<{
-  carregando?: boolean;
-  textoCarregando?: string;
-}>();
-</script>
-
 <template>
   <button
     type="button"
@@ -20,3 +11,12 @@ const { carregando = false, textoCarregando = 'Carregando…' } = defineProps<{
     <slot v-else />
   </button>
 </template>
+
+<script setup lang="ts">
+import IconeCarregamento from './IconeCarregamento.vue';
+
+const { carregando = false, textoCarregando = 'Carregando…' } = defineProps<{
+  carregando?: boolean;
+  textoCarregando?: string;
+}>();
+</script>

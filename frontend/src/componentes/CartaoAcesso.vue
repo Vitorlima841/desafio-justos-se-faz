@@ -1,7 +1,3 @@
-<script setup lang="ts">
-defineProps<{ titulo: string; subtitulo: string }>();
-</script>
-
 <template>
   <section
     class="mx-auto flex w-full max-w-formulario flex-col gap-grande rounded-cartao border border-borda-suave bg-superficie p-grande"
@@ -13,3 +9,7 @@ defineProps<{ titulo: string; subtitulo: string }>();
     <slot />
   </section>
 </template>
+
+<script setup lang="ts">
+defineProps<{ titulo: string; subtitulo: string }>();
+</script>

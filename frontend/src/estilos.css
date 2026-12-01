@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+
+@theme {
+  --font-sans: 'Nunito Variable', system-ui, sans-serif;
+
+  --color-*: initial;
+  --color-fundo: #f3f9f7;
+  --color-superficie: #ffffff;
+  --color-texto: #18302b;
+  --color-texto-suave: #47605a;
+  --color-primaria: #0f6b5c;
+  --color-primaria-forte: #0a4d42;
+  --color-primaria-suave: #d9f0ea;
+  --color-destaque: #b3265e;
+  --color-destaque-suave: #fbe4ed;
+  --color-borda: #6b837d;
+  --color-borda-suave: #d0e2dc;
+  --color-sucesso: #17663a;
+  --color-sucesso-suave: #dff5e7;
+  --color-erro: #b3261e;
+  --color-erro-suave: #fdeceb;
+
+  --spacing-minimo: 0.25rem;
+  --spacing-pequeno: 0.5rem;
+  --spacing-medio: 1rem;
+  --spacing-grande: 1.5rem;
+  --spacing-enorme: 2.5rem;
+  --spacing-toque: 2.75rem;
+
+  --container-formulario: 28rem;
+  --container-site: 64rem;
+
+  --radius-campo: 0.75rem;
+  --radius-cartao: 1.25rem;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-fundo font-sans text-texto;
+    overflow-wrap: anywhere;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-destaque);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

@@ -7,6 +7,7 @@ import {
   simularApi,
 } from '../../test/apoio/api-falsa';
 import { ABRIGO, DOACAO_CRIADA, HORTA } from '../../test/apoio/campanhas';
+import { criarDoacao } from '../../test/apoio/doacoes';
 import {
   abrirSite,
   obterBotao,
@@ -34,6 +35,10 @@ function responderApi(
 
     if (requisicao.url === '/pagamentos') {
       return pagamento;
+    }
+
+    if (requisicao.url === `/pagamentos/${DOACAO_CRIADA.id}`) {
+      return { codigo: 200, corpo: criarDoacao({ id: DOACAO_CRIADA.id }) };
     }
 
     return requisicao.url === `/campanhas/${ABRIGO.slug}`
@@ -303,7 +308,7 @@ describe('PaginaCampanha: formulário de doação', () => {
     expect(roteador.currentRoute.value.fullPath).toBe(
       `/doacoes/${DOACAO_CRIADA.id}`,
     );
-    expect(site.get('h1').text()).toBe('Doação registrada');
+    expect(site.get('h1').text()).toBe('Doação para Horta na escola municipal');
   });
 
   it('desabilita o formulário e envia uma só vez com cliques repetidos', async () => {

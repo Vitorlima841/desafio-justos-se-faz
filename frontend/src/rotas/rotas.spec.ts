@@ -88,11 +88,22 @@ describe('páginas protegidas', () => {
 describe('sessão recusada pela API', () => {
   it('abre o login ao receber 401 com a página já aberta', async () => {
     salvarToken('token-da-maria');
-    simularApi(({ url }) =>
-      url === '/autenticacao/perfil'
-        ? { codigo: 200, corpo: MARIA }
-        : SESSAO_INVALIDA,
-    );
+    let paginaAberta = false;
+    simularApi(({ url }) => {
+      if (url === '/autenticacao/perfil') {
+        return { codigo: 200, corpo: MARIA };
+      }
+
+      if (!paginaAberta) {
+        paginaAberta = true;
+        return {
+          codigo: 200,
+          corpo: { itens: [], total: 0, pagina: 2, limite: 10 },
+        };
+      }
+
+      return SESSAO_INVALIDA;
+    });
     const { roteador, sessao } = await abrirSite('/doacoes?pagina=2');
     expect(sessao.usuario).toEqual(MARIA);
 

@@ -72,6 +72,11 @@ export class VariaveisAmbiente {
   @Max(60000)
   JUNTOSEFAZ_TIMEOUT_MS: number = 10000;
 
+  @MinLength(32, {
+    message: 'WEBHOOK_SECRET deve ter pelo menos 32 caracteres',
+  })
+  WEBHOOK_SECRET: string;
+
   @Transform(converterBooleano)
   @IsBoolean({
     message: 'PAYMENT_SIMULATION_ENABLED deve ser true ou false',

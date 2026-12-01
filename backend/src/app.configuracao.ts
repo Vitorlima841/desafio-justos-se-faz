@@ -1,10 +1,11 @@
-import type { INestApplication } from '@nestjs/common';
+import type { INestApplication, NestApplicationOptions } from '@nestjs/common';
 import type { ConfigService } from '@nestjs/config';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import type { VariaveisAmbiente } from './config/variaveis-ambiente.js';
 
 export const PREFIXO_API = 'api';
+export const OPCOES_APLICACAO: NestApplicationOptions = { rawBody: true };
 
 export function configurarAplicacao(
   app: INestApplication,

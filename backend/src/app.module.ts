@@ -12,6 +12,7 @@ import { validarVariaveisAmbiente } from './config/variaveis-ambiente.js';
 import { GatewayModule } from './gateway/gateway.module.js';
 import { PagamentosModule } from './pagamentos/pagamentos.module.js';
 import { SaudeModule } from './saude/saude.module.js';
+import { WebhooksModule } from './webhooks/webhooks.module.js';
 
 @Module({
   imports: [
@@ -30,6 +31,7 @@ import { SaudeModule } from './saude/saude.module.js';
     GatewayModule,
     PagamentosModule,
     SaudeModule,
+    WebhooksModule,
   ],
   providers: [
     {

@@ -37,6 +37,7 @@ export interface MudancaStatus {
   statusNovo: StatusPagamento;
   origem: OrigemEventoPagamento;
   motivoFalha?: string;
+  idEventoExterno?: string;
 }
 
 @Injectable()
@@ -147,6 +148,7 @@ export class PagamentosService {
     statusNovo,
     origem,
     motivoFalha = 'O gateway de pagamento informou que o pagamento falhou.',
+    idEventoExterno,
   }: MudancaStatus): Promise<void> {
     verificarMudancaStatus(statusAtual, statusNovo);
 
@@ -171,6 +173,7 @@ export class PagamentosService {
         statusAnterior: statusAtual,
         statusNovo,
         origem,
+        idEventoExterno,
       });
     });
   }
@@ -242,7 +245,7 @@ export class PagamentosService {
     origem: OrigemEventoPagamento,
   ): Promise<PagamentoRespostaDto> {
     const { status: statusAtual, idPagamentoProvedor } = exigirPagamento(
-      await this.pagamentos.findOneBy({ id }),
+      await this.pagamentos.findOneBy({ id, usuarioId }),
     );
     verificarMudancaStatus(statusAtual, statusNovo);
 

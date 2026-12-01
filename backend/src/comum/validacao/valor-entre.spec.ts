@@ -51,4 +51,19 @@ describe('estaEntreValores', () => {
       expect(ehAceito(valor)).toBe(false);
     },
   );
+
+  it.each([
+    ['1.5', true],
+    ['1.50', true],
+    ['1.49', false],
+    ['1.4', false],
+    ['2.5', true],
+    ['2.51', false],
+    ['2.6', false],
+  ])(
+    'com limites de "1.50" a "2.50", a resposta para "%s" é %s',
+    (valor, esperado) => {
+      expect(estaEntreValores(valor, '1.50', '2.50')).toBe(esperado);
+    },
+  );
 });

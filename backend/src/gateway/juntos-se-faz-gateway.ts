@@ -6,6 +6,7 @@ import type {
   PagamentoGateway,
   PagamentoGatewayCriado,
 } from './gateway-pagamento.js';
+import { STATUS_CONHECIDOS } from './status-juntos-se-faz.js';
 
 export interface OpcoesJuntosSeFaz {
   urlBase: string;
@@ -19,16 +20,6 @@ interface RespostaGateway {
 }
 
 type Operacao = keyof GatewayPagamento;
-
-const STATUS_CONHECIDOS = new Map<unknown, StatusPagamento>([
-  ['pending', StatusPagamento.PENDENTE],
-  ['approved', StatusPagamento.APROVADO],
-  ['declined', StatusPagamento.RECUSADO],
-  ['failed', StatusPagamento.FALHOU],
-  ['expired', StatusPagamento.EXPIRADO],
-  ['cancelled', StatusPagamento.CANCELADO],
-  ['refunded', StatusPagamento.ESTORNADO],
-]);
 
 const FALHAS = {
   TEMPO_ESGOTADO: {

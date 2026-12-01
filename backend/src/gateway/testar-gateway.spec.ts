@@ -18,6 +18,7 @@ describe('gateway:testar', () => {
     vi.stubEnv('JWT_SECRET', 'segredo-ficticio-com-mais-de-32-caracteres');
     vi.stubEnv('JUNTOSEFAZ_BASE_URL', 'https://gateway.exemplo/api/v1');
     vi.stubEnv('JUNTOSEFAZ_TOKEN', TOKEN);
+    vi.stubEnv('WEBHOOK_SECRET', 'segredo-ficticio-com-mais-de-32-caracteres');
     vi.spyOn(console, 'log').mockImplementation(mostrar);
     vi.spyOn(console, 'error').mockImplementation(mostrarErro);
     Logger.overrideLogger(false);

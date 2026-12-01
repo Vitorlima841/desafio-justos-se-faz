@@ -3,7 +3,10 @@ import { ConfigService } from '@nestjs/config';
 import { Test } from '@nestjs/testing';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import type { App } from 'supertest/types.js';
-import { configurarAplicacao } from '../../src/app.configuracao.js';
+import {
+  configurarAplicacao,
+  OPCOES_APLICACAO,
+} from '../../src/app.configuracao.js';
 import { AppModule } from '../../src/app.module.js';
 import type { VariaveisAmbiente } from '../../src/config/variaveis-ambiente.js';
 import { GatewayPagamento } from '../../src/gateway/gateway-pagamento.js';
@@ -27,7 +30,8 @@ export async function criarAplicacaoTeste({
   }
 
   const modulo = await construtor.compile();
-  const app = modulo.createNestApplication<INestApplication<App>>();
+  const app =
+    modulo.createNestApplication<INestApplication<App>>(OPCOES_APLICACAO);
   configurarAplicacao(
     app,
     app.get<ConfigService<VariaveisAmbiente, true>>(ConfigService),

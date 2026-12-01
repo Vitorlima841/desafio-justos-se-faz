@@ -3,7 +3,13 @@ import { Ambiente, validarVariaveisAmbiente } from './variaveis-ambiente.js';
 const DATABASE_URL = 'postgresql://postgres:postgres@localhost:5432/juntos';
 const JWT_SECRET = 'segredo-ficticio-com-mais-de-32-caracteres';
 const JUNTOSEFAZ_TOKEN = 'token-ficticio';
-const OBRIGATORIAS = { DATABASE_URL, JWT_SECRET, JUNTOSEFAZ_TOKEN };
+const WEBHOOK_SECRET = 'segredo-ficticio-usado-para-assinar-webhooks';
+const OBRIGATORIAS = {
+  DATABASE_URL,
+  JWT_SECRET,
+  JUNTOSEFAZ_TOKEN,
+  WEBHOOK_SECRET,
+};
 
 describe('validarVariaveisAmbiente', () => {
   it('aplica os valores padrão quando só as obrigatórias são informadas', () => {
@@ -72,28 +78,39 @@ describe('validarVariaveisAmbiente', () => {
     ).toThrow(/DATABASE_URL/);
   });
 
-  it.each([
-    ['ausente', undefined],
-    ['vazio', ''],
-    ['com 31 caracteres', 'a'.repeat(31)],
-  ])('recusa JWT_SECRET %s', (_caso, segredo) => {
-    expect(() =>
-      validarVariaveisAmbiente({ ...OBRIGATORIAS, JWT_SECRET: segredo }),
-    ).toThrow(/JWT_SECRET deve ter pelo menos 32 caracteres/);
-  });
+  describe.each(['JWT_SECRET', 'WEBHOOK_SECRET'])('%s', (variavel) => {
+    it.each([
+      ['ausente', undefined],
+      ['vazio', ''],
+      ['com 31 caracteres', 'a'.repeat(31)],
+    ])('é recusado quando está %s', (_caso, segredo) => {
+      expect(() =>
+        validarVariaveisAmbiente({ ...OBRIGATORIAS, [variavel]: segredo }),
+      ).toThrow(`${variavel} deve ter pelo menos 32 caracteres`);
+    });
 
-  it('não mostra o JWT_SECRET recusado na mensagem de erro', () => {
-    const segredo = 'segredo-curto';
-    let mensagem = '';
+    it('é aceito com 32 caracteres', () => {
+      expect(() =>
+        validarVariaveisAmbiente({
+          ...OBRIGATORIAS,
+          [variavel]: 'a'.repeat(32),
+        }),
+      ).not.toThrow();
+    });
 
-    try {
-      validarVariaveisAmbiente({ ...OBRIGATORIAS, JWT_SECRET: segredo });
-    } catch (erro) {
-      mensagem = String(erro);
-    }
+    it('não aparece na mensagem de erro quando é recusado', () => {
+      const segredo = 'segredo-curto';
+      let mensagem = '';
 
-    expect(mensagem).toContain('JWT_SECRET');
-    expect(mensagem).not.toContain(segredo);
+      try {
+        validarVariaveisAmbiente({ ...OBRIGATORIAS, [variavel]: segredo });
+      } catch (erro) {
+        mensagem = String(erro);
+      }
+
+      expect(mensagem).toContain(variavel);
+      expect(mensagem).not.toContain(segredo);
+    });
   });
 
   it.each([

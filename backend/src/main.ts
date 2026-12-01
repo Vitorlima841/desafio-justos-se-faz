@@ -5,12 +5,16 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import {
   configurarAplicacao,
   configurarSwagger,
+  OPCOES_APLICACAO,
   PREFIXO_API,
 } from './app.configuracao.js';
 import { AppModule } from './app.module.js';
 import type { VariaveisAmbiente } from './config/variaveis-ambiente.js';
 
-const app = await NestFactory.create<NestExpressApplication>(AppModule);
+const app = await NestFactory.create<NestExpressApplication>(
+  AppModule,
+  OPCOES_APLICACAO,
+);
 const config = app.get<ConfigService<VariaveisAmbiente, true>>(ConfigService);
 
 configurarAplicacao(app, config);

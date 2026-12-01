@@ -78,6 +78,41 @@ describe('validarVariaveisAmbiente', () => {
     ).toThrow(/DATABASE_URL/);
   });
 
+  describe('JWT_SECRET e WEBHOOK_SECRET', () => {
+    it('são recusados quando têm o mesmo valor', () => {
+      const segredo = 'segredo-ficticio-repetido-nos-dois-campos';
+
+      expect(() =>
+        validarVariaveisAmbiente({
+          ...OBRIGATORIAS,
+          JWT_SECRET: segredo,
+          WEBHOOK_SECRET: segredo,
+        }),
+      ).toThrow('WEBHOOK_SECRET deve ser diferente de JWT_SECRET');
+    });
+
+    it('não repetem o valor na mensagem de erro', () => {
+      const segredo = 'segredo-ficticio-repetido-nos-dois-campos';
+      let mensagem = '';
+
+      try {
+        validarVariaveisAmbiente({
+          ...OBRIGATORIAS,
+          JWT_SECRET: segredo,
+          WEBHOOK_SECRET: segredo,
+        });
+      } catch (erro) {
+        mensagem = String(erro);
+      }
+
+      expect(mensagem).not.toContain(segredo);
+    });
+
+    it('são aceitos quando são diferentes', () => {
+      expect(() => validarVariaveisAmbiente(OBRIGATORIAS)).not.toThrow();
+    });
+  });
+
   describe.each(['JWT_SECRET', 'WEBHOOK_SECRET'])('%s', (variavel) => {
     it.each([
       ['ausente', undefined],

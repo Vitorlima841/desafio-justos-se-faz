@@ -96,16 +96,24 @@ export function validarVariaveisAmbiente(
   const variaveis = plainToInstance(VariaveisAmbiente, valores, {
     exposeDefaultValues: true,
   });
-  const erros = validateSync(variaveis, { skipMissingProperties: false });
+  const detalhes = validateSync(variaveis, {
+    skipMissingProperties: false,
+  }).map(
+    (erro) =>
+      `${erro.property}: ${Object.values(erro.constraints ?? {}).join(', ')}`,
+  );
 
-  if (erros.length > 0) {
-    const detalhes = erros
-      .map(
-        (erro) =>
-          `${erro.property}: ${Object.values(erro.constraints ?? {}).join(', ')}`,
-      )
-      .join('\n  - ');
-    throw new Error(`Variáveis de ambiente inválidas:\n  - ${detalhes}`);
+  if (
+    variaveis.JWT_SECRET !== undefined &&
+    variaveis.JWT_SECRET === variaveis.WEBHOOK_SECRET
+  ) {
+    detalhes.push('WEBHOOK_SECRET deve ser diferente de JWT_SECRET');
+  }
+
+  if (detalhes.length > 0) {
+    throw new Error(
+      `Variáveis de ambiente inválidas:\n  - ${detalhes.join('\n  - ')}`,
+    );
   }
 
   return variaveis;

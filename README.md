@@ -873,7 +873,8 @@ Todas ficam sob `/api`. O Swagger, com todas as rotas e os formatos, fica em `/a
 - conferência da arquitetura que eu criei, para encontrar pontos fracos e falhas;
 - auxilio naa implementação das funcionalidades do back-end e do front-end;
 - criação dos testes de integração (e2e) e dos testes unitários;
-- apoio na revisão de código (code review) e da segurança.
+- apoio na revisão de código (code review) e da segurança;
+- criação do README.md;
 
 **Como o código foi revisado, validado e testado:**
 
